@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PHOSPHOR | Compiling Culture</title>
+<meta name="description" content="PHOSPHOR is a creative community building tomorrow's worlds with open tools and shared knowledge.">
+<meta property="og:title" content="PHOSPHOR | Compiling Culture">
+<meta property="og:description" content="PHOSPHOR is a creative community building tomorrow's worlds with open tools and shared knowledge.">
+<meta property="og:image" content="https://phosphor-crt.vercel.app/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23101010'/%3E%3Cpath fill='%23ff8a3d' fill-rule='evenodd' d='M4 4h5a3 3 0 0 1 0 6H6v2H4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flickity@2.2.1/dist/flickity.min.css">
+<style>/*CSS*/</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/flickity@2.2.1/dist/flickity.pkgd.min.js"></script>
+</head>
+<body>
+<div class="loader" role="status" aria-label="Loading">
+  <div class="ld" aria-hidden="true">
+    <div class="ld-r"><b>PHOSPHOR</b><b class="ld-n">0%</b></div>
+    <div class="ld-b"></div>
+    <div class="ld-w">BOOTING ...</div>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#top" data-hover-scramble="name"><b data-ts=".04" data-n="name">PHOSPHOR</b><span class="by" data-ts=".0125">POWERED BY<br>THE OPEN CREATIVE WEB</span></a>
+  <div class="menu">
+    <button class="tab" aria-expanded="false" aria-controls="drop"><i aria-hidden="true"></i><span data-ts=".04">MENU</span></button>
+    <div class="drop" id="drop">
+      <a href="#top" data-hover-scramble><span data-m>/ HOME</span><span data-m>00</span></a>
+      <a href="#offer" data-hover-scramble><span data-m>/ WHAT WE OFFER</span><span data-m>01</span></a>
+      <a href="#credits" data-hover-scramble><span data-m>/ SOURCE CREDITS</span><span data-m>02</span></a>
+    </div>
+  </div>
+  <a class="explore" href="#offer" data-hover-scramble aria-label="Explore"><span data-ts=".03"><span class="ex-w">EXPLORE </span><!--R--></span></a>
+</nav>
+
+<div class="pill">
+  <span class="pl" data-ts=".0125">JOIN OUR COMMUNITY:</span>
+  <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 17 17" fill="currentColor"><path d="M10.1 7.2 16 .5h-1.4L9.5 6.3 5.4.5H.7l6.2 9-6.2 7h1.4l5.4-6.2 4.3 6.2h4.7L10.1 7.2ZM8.2 9.4l-.6-.9-5-7h2.1l4 5.7.7.9 5.2 7.4h-2.1L8.2 9.4Z"/></svg></a>
+  <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 17 17" fill="currentColor"><path fill-rule="evenodd" d="M2.6 2.7h11.8c1.2 0 2.1 1 2.1 2.1v7.4c0 1.2-1 2.1-2.1 2.1H2.6c-1.2 0-2.1-1-2.1-2.1V4.8c0-1.2 1-2.1 2.1-2.1ZM6.8 5.6v5.8l5-2.9-5-2.9Z"/></svg></a>
+  <a href="https://discord.com" target="_blank" rel="noopener" aria-label="Chat"><svg viewBox="0 0 17 17" fill="currentColor"><path fill-rule="evenodd" d="M2.2 1.6h12.6c1 0 1.7.8 1.7 1.7v7.8c0 1-.8 1.7-1.7 1.7H8.6l-4.2 3.3v-3.3H2.2c-1 0-1.7-.8-1.7-1.7V3.3c0-1 .8-1.7 1.7-1.7Zm2.6 4.6v2h2v-2h-2Zm3 0v2h2v-2h-2Zm3 0v2h2v-2h-2Z"/></svg></a>
+</div>
+
+<div class="bub" aria-hidden="true"><div class="bub-in"><i></i><span></span></div></div>
+
+<header class="home-header" id="top">
+  <div class="loop"><video muted loop playsinline autoplay preload="auto" poster="@POSTER@" src="@LOOP@" tabindex="-1" aria-hidden="true"></video><div class="grain"></div></div>
+  <pre class="boot" aria-hidden="true"></pre>
+  <div class="dive"><video class="v-dive" muted playsinline preload="auto" src="@DIVE@" tabindex="-1" aria-hidden="true"></video><video class="v-back" muted playsinline preload="auto" src="@BACK@" tabindex="-1" aria-hidden="true"></video><div class="shade"></div></div>
+  <button class="hit" data-cursor-bubble-text="Click to enter" aria-label="Click to enter"></button>
+  <h1><span class="ln" data-ts=".075">COMPILING</span><span class="ln" data-ts=".075">CULTURE</span></h1>
+  <p class="corner" data-ts=".0125">A CREATIVE COMMUNITY BUILDING<br>TOMORROW'S WORLDS WITH<br>OPEN TOOLS AND SHARED KNOWLEDGE.</p>
+  <button class="skip" data-hover-scramble><span data-ts=".03">SKIP INTRO <!--R--></span></button>
+  <div class="hair"></div>
+</header>
+
+<main>
+  <div class="stage-wrap">
+    <div class="stage">
+      <div class="crt-bg"></div><div class="flick"></div>
+      <div class="about"><p class="ab"><b>PHOSPHOR</b> <!--R--> TURNS OPEN <svg class="px" viewBox="0 0 8 8" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h8v8H0zM1 1v6h6V1zM2 2h1v2H2zM5 2h1v2H5zM2 5h4v1H2z"/></svg> CREATIVE TOOLS <!--R--> INTO WORLDS ANYONE CAN BUILD.</p></div>
+      <div class="scene"><canvas aria-hidden="true"></canvas></div>
+      <div class="track"><div class="rail"></div></div>
+    </div>
+    <div class="stage-scroll">
+      <div class="gap"></div>
+      <div class="how" id="offer"><!--STEPS--></div>
+    </div>
+  </div>
+
+  <section class="credits" id="credits">
+    <h2 data-dc=".06">SOURCE CREDITS</h2>
+    <div class="mq" aria-label="Bit Forest, Kernel Kids, Null Island, RAM Riders, Signal Lost, Byte Harbor, Sprite Club" role="img"><div class="mq-s"></div></div>
+    <div class="flickity-carousel" role="group" aria-label="Posters, use the left and right arrow keys" data-cursor-bubble-text="Drag"><!--CARDS--></div>
+    <p class="sr" id="said" aria-live="polite"></p>
+  </section>
+</main>
+<noscript><style>.loader{display:none}</style></noscript>
+<script type="module">/*JS*/</script>
+</body>
+</html>

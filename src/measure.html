@@ -1,0 +1,9 @@
+<!doctype html><body style="margin:0;background:#333"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(1200,800);document.body.append(r.domElement);const s=new T.Scene();s.add(new T.HemisphereLight(0xffffff,0x888888,3));
+const g=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('../media/pc.glb');s.add(g.scene);g.scene.updateMatrixWorld(true);
+window.T=T;window.g=g.scene;window.hit=(x,y,z,dx,dy,dz)=>{const q=new T.Raycaster(new T.Vector3(x,y,z),new T.Vector3(dx,dy,dz).normalize()).intersectObject(g.scene,true)[0];return q?[+q.point.x.toFixed(4),+q.point.y.toFixed(4),+q.point.z.toFixed(4),+q.face.normal.x.toFixed(2),+q.face.normal.y.toFixed(2)]:null};
+const c=new T.OrthographicCamera(-.45,.45,.6,0,.01,5);window.view=(k)=>{c.position.set(...(k=='f'?[0,.0,2]:k=='t'?[0,2,0]:[2,0,0]));if(k=='t'){c.up.set(0,0,-1);c.top=.45;c.bottom=-.45+.3}c.lookAt(0,k=='t'?0:0,0);c.updateProjectionMatrix();r.render(s,c)};view('f');
+document.title='ok';
+</script>
